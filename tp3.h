@@ -1,60 +1,48 @@
-//type sommet associé à une structure de liste chainée: un indice int, un pointeur vers le sommet suivant et un pointeur vers la liste des voisins
+#ifndef TP3_H // Vérifie que tp3.h n'est pas déjà inclus
+#define TP3_H
+
+// Déclaration des structures utilisées dans le graphe
+
+// Structure pour représenter un sommet dans un graphe
 typedef struct sommet {
-    int indice;
-    struct sommet *suivant;
-    struct voisin *voisins;
+    int indice;           // Identifiant unique du sommet
+    struct sommet *suivant; // Pointeur vers le prochain sommet dans la liste des sommets du graphe
+    struct voisin *voisins; // Pointeur vers la liste des voisins du sommet
 } sommet;
 
-
-//un type voisin associé à une structure de liste chainée: un pointeur vers le sommet suivant de type voisin et un indice int
+// Structure pour représenter un voisin d'un sommet dans un graphe
 typedef struct voisin {
-    int indice;
-    struct voisin *suivant;
+    int indice;           // Identifiant du voisin
+    struct voisin *suivant; // Pointeur vers le prochain voisin dans la liste
 } voisin;
 
-
-// type graphe associé à une structure représentant un pointeur d'une liste chaînées
+// Structure pour représenter un graphe complet
 typedef struct graphe {
-    struct sommet* s;
+    struct sommet* s;    // Pointeur vers la liste des sommets du graphe
 } graphe;
 
+// Déclaration des fonctions pour interagir avec le graphe
 
-//fonction qui crée un graphe vide
-graphe* creerGraphe();
+graphe* creerGraphe(); // Créer un nouveau graphe vide
 
-//fonction qui crée un nouveau sommet dans le graphe (l'utilisateur doit indiquer l'indice du sommet et également ses voisins)
-void creerSommet(graphe *g, int id);
+void creerSommet(graphe *g, int id); // Ajouter un nouveau sommet au graphe
 
-/* fonction qui recherche un sommet dans le graphe par son indice
- et renvoie un pointeur vers ce sommet s'il existe,sinon renvoie NULL */
-int rechercherVoisin(sommet* s, int id);
-sommet* rechercherSommet(graphe* g, int id);
+sommet* rechercherSommet(graphe* g, int id); // Trouver un sommet par son identifiant dans le graphe
 
-//fonction qui ajoute une arête entre deux sommets d’identifiants id1 et id2
-// on ajoute au sommet id1 le voisin id2 s'il ne l'est pas déjà
-// on ajoute au sommet id2 le voisin id1 s'il ne l'est pas déjà
+int rechercherVoisin(sommet* s, int id); // Vérifier si un sommet spécifique est un voisin
 
-void ajouterArete(graphe *g, int id1, int id2);
+void ajouterArete(graphe *g, int id1, int id2); // Ajouter une arête bidirectionnelle entre deux sommets
 
-// fonction permettant de construire un graphe
+graphe* construireGraphe(int N); // Construire un graphe avec N sommets
 
-graphe* construireGraphe(int N);
+int rechercherDegre(graphe *g); // Trouver le degré maximal parmi tous les sommets du graphe
 
-/* fonction qui renvoie le degré maximal de tous les sommets du graphe (c'est-à-dire
-le nombre maximal de voisins qu'un sommet possède).*/
+void supprimerSommet(graphe *g, int id); // Supprimer un sommet et toutes ses arêtes du graphe
 
-int rechercherDegre(graphe *g);
+int contientBoucle(graphe *g); // Vérifier si le graphe contient une boucle
 
-/* fonction qui supprime un sommet du graphe.*/
+void fusionnerSommet(graphe *g, int idSommet1, int idSommet2); // Fusionner deux sommets dans le graphe
 
-void supprimerSommet(graphe *g, int id);
+void afficherGraphe(graphe *g); // Afficher les sommets du graphe et leurs voisins
 
-/*fonction qui vérifie si le graphe contient au moins une boucle et renvoie “1” si le
-graphe contient une boucle, sinon renvoie “0 */
-
-int contientBoucle(graphe *g);
-
-/* fonction qui fusionne deux sommets du graphe (l’identifiant du nouveau sommet
-sera celui du sommet qui a l’identifiant le plus bas).*/
-
-void fusionnerSommet(graphe *g, int idSommet1, int idSommet2);
+#endif

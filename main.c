@@ -1,22 +1,137 @@
-#include "tp3.h"
-#include <stdlib.h>
+#include "tp3.h" // Assurez-vous que ce fichier contient toutes les définitions et prototypes de fonctions mentionnés précédemment.
 #include <stdio.h>
+#include <stdlib.h>
+
+/*
 int main() {
-    int choix;
+    printf("Debut des tests du systeme de gestion de graphes.\n");
+
+    // Test 1: Création du graphe
+    printf("\nTest 1: Creation du graphe\n");
+    graphe *g = creerGraphe();
+    if (g != NULL) {
+        printf("Graphe cree avec succes.\n");
+    } else {
+        printf("Échec de la creation du graphe.\n");
+        return -1;
+    }
+
+    // Test 2: Ajout de sommets
+    printf("\nTest 2: Ajout de sommets\n");
+    creerSommet(g, 1);
+    creerSommet(g, 2);
+    creerSommet(g, 4);
+    creerSommet(g, 3);
+    afficherGraphe(g);
+
+    // Test 3: Ajout d'arêtes (incluant des cas limites comme ajouter des arêtes à des sommets qui n'existent pas)
+    printf("\nTest 3: Ajout d'aretes\n");
+    ajouterArete(g, 1, 2);
+    ajouterArete(g, 2, 3);
+    ajouterArete(g, 3, 4);
+    ajouterArete(g, 4, 1); // Crée une boucle externe
+
+    ajouterArete(g, 1, 5); // Cas limite: Le sommet 5 n'existe pas
+    afficherGraphe(g);
+
+    // Test 4: Création d'une boucle sur un sommet
+    printf("\nTest 4: Creation d'une boucle sur le sommet 2\n");
+    ajouterArete(g, 2, 2);
+    afficherGraphe(g);
+
+    // Test 5: Vérification de la présence de boucles
+    printf("\nTest 5: Verification de la presence de boucles\n");
+    printf(contientBoucle(g) ? "Le graphe contient au moins une boucle.\n" : "Le graphe ne contient pas de boucle.\n");
+
+    // Test 6: Fusion de sommets (y compris des cas limites comme fusionner des sommets qui n'existent pas)
+    printf("\nTest 6: Fusion des sommets 2 et 4\n");
+    fusionnerSommet(g, 2, 4);
+    afficherGraphe(g);
+    printf("\nTest 6.1: Tenter de fusionner des sommets qui n'existent pas\n");
+    fusionnerSommet(g, 99, 100); // Cas limite: Les sommets 99 et 100 n'existent pas
+    afficherGraphe(g);
+
+    // Test 7: Suppression de sommets
+    printf("\nTest 7: Suppression du sommet 1\n");
+    supprimerSommet(g, 1);
+    afficherGraphe(g);
+
+    printf("\nFin des tests du systeme de gestion de graphes.\n");
+    return 0;
+}
+
+*/
+
+int main() {
+    graphe *g = NULL;
+    int choix, id, id1, id2, N;
     do {
-        printf("\nMenu:\n");
-        printf("1. Créer un graphe vide\n");
+        printf("\n--- Menu de gestion de graphe ---\n");
+        printf("1. Creer un graphe vide\n");
         printf("2. Construire un graphe de N sommets\n");
         printf("3. Ajouter un sommet\n");
-        printf("4. Ajouter une arête\n");
+        printf("4. Ajouter une arete\n");
         printf("5. Afficher un graphe\n");
-        printf("6. Donner le degré maximal du graphe\n");
+        printf("6. Donner le degre maximal du graphe\n");
         printf("7. Supprimer un sommet\n");
-        printf("8. Vérifier si le graphe contient une boucle\n");
+        printf("8. Verifier si le graphe contient une boucle\n");
         printf("9. Fusionner deux sommets\n");
         printf("10. Quitter\n");
-        printf("Choix: ");
-        scanf("")
-    } while (choix != 0);
+        printf("Choisissez une option: ");
+        scanf("%d", &choix);
 
+        switch (choix) {
+            case 1:
+                g = creerGraphe();
+                if (g != NULL) printf("Graphe vide cree avec succes.\n");
+                else printf("Erreur lors de la creation du graphe.\n");
+                break;
+            case 2:
+                printf("Entrez le nombre de sommets N: ");
+                scanf("%d", &N);
+                g = construireGraphe(N);
+                break;
+            case 3:
+                printf("Entrez l'identifiant du sommet a ajouter: ");
+                scanf("%d", &id);
+                creerSommet(g, id);
+                break;
+            case 4:
+                printf("Entrez l'identifiant du premier sommet: ");
+                scanf("%d", &id1);
+                printf("Entrez l'identifiant du deuxieme sommet: ");
+                scanf("%d", &id2);
+                ajouterArete(g, id1, id2);
+                break;
+            case 5:
+                afficherGraphe(g);
+                break;
+            case 6:
+                printf("Le degre maximal du graphe est: %d\n", rechercherDegre(g));
+                break;
+            case 7:
+                printf("Entrez l'identifiant du sommet a supprimer: ");
+                scanf("%d", &id);
+                supprimerSommet(g, id);
+                break;
+            case 8:
+                if (contientBoucle(g)) printf("Le graphe contient au moins une boucle.\n");
+                else printf("Le graphe ne contient pas de boucle.\n");
+                break;
+            case 9:
+                printf("Entrez l'identifiant du premier sommet a fusionner: ");
+                scanf("%d", &id1);
+                printf("Entrez l'identifiant du deuxième sommet a fusionner: ");
+                scanf("%d", &id2);
+                fusionnerSommet(g, id1, id2);
+                break;
+            case 10:
+                printf("Quitter.\n");
+                break;
+            default:
+                printf("Option invalide. Veuillez choisir une option entre 1 et 10.\n");
+        }
+    } while (choix != 10);
+
+    return 0;
 }
