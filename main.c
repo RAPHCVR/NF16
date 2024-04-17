@@ -92,38 +92,75 @@ int main() {
                 g = construireGraphe(N);
                 break;
             case 3:
-                printf("Entrez l'identifiant du sommet a ajouter: ");
-                scanf("%d", &id);
+                if (g != NULL){
+                do {
+                    printf("Entrez l'identifiant du sommet a ajouter: ");
+                    scanf("%d", &id);
+                    if (rechercherSommet(g, id) != NULL) {
+                        printf("le sommet [%d] est déjà présent ! veuillez choisir un autre indice \n ", id);
+                    }
+                }while(rechercherSommet(g, id) != NULL);
                 creerSommet(g, id);
+                }
+
+                else {
+                    printf("il faudra créer un graphe \n");
+                }
                 break;
             case 4:
-                printf("Entrez l'identifiant du premier sommet: ");
-                scanf("%d", &id1);
-                printf("Entrez l'identifiant du deuxieme sommet: ");
-                scanf("%d", &id2);
-                ajouterArete(g, id1, id2);
+                if (g != NULL && nombresommets(g)>=1) {
+                    printf("Entrez l'identifiant du premier sommet: ");
+                    scanf("%d", &id1);
+                    printf("Entrez l'identifiant du deuxieme sommet: ");
+                    scanf("%d", &id2);
+                    ajouterArete(g, id1, id2);
+                }
+                else {
+                    printf("il faudra créer un graphe ayant au moins un sommet \n");
+                }
                 break;
+
             case 5:
                 afficherGraphe(g);
                 break;
             case 6:
-                printf("Le degre maximal du graphe est: %d\n", rechercherDegre(g));
+                if (rechercherDegre(g) == -1){
+                    printf("il faudra créer un graphe \n");
+                }
+                else {
+                    printf("Le degre maximal du graphe est: %d\n", rechercherDegre(g));
+                }
                 break;
             case 7:
-                printf("Entrez l'identifiant du sommet a supprimer: ");
-                scanf("%d", &id);
-                supprimerSommet(g, id);
+                if (g != NULL) {
+                    printf("Entrez l'identifiant du sommet a supprimer: ");
+                    scanf("%d", &id);
+                    supprimerSommet(g, id);
+                }
+                else{
+                    printf("il faudra créer un graphe \n");
+                }
                 break;
             case 8:
-                if (contientBoucle(g)) printf("Le graphe contient au moins une boucle.\n");
-                else printf("Le graphe ne contient pas de boucle.\n");
+                if (g != NULL) {
+                    if (contientBoucle(g)) printf("Le graphe contient au moins une boucle.\n");
+                    else printf("Le graphe ne contient pas de boucle.\n");
+                }
+                else{
+                    printf("il faudra créer un graphe \n");
+                }
                 break;
             case 9:
-                printf("Entrez l'identifiant du premier sommet a fusionner: ");
-                scanf("%d", &id1);
-                printf("Entrez l'identifiant du deuxième sommet a fusionner: ");
-                scanf("%d", &id2);
-                fusionnerSommet(g, id1, id2);
+                if (g != NULL && nombresommets(g)>=2) {
+                    printf("Entrez l'identifiant du premier sommet a fusionner: ");
+                    scanf("%d", &id1);
+                    printf("Entrez l'identifiant du deuxième sommet a fusionner: ");
+                    scanf("%d", &id2);
+                    fusionnerSommet(g, id1, id2);
+                }
+                else{
+                    printf("il faudra créer un graphe ayant au moins deux sommets \n");
+                }
                 break;
             case 10:
                 printf("Quitter.\n");

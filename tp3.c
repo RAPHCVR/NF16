@@ -16,12 +16,13 @@ graphe* creerGraphe() {
 
 // Rechercher un sommet dans le graphe par son indice
 sommet* rechercherSommet(graphe *g, int id){
+    if(nombresommets(g) == 0) return NULL;
     sommet *tmp = g->s;
     while (tmp != NULL && tmp->indice != id) {
         tmp = tmp->suivant;
     }
     if (tmp == NULL || tmp->indice != id) {
-        printf("Le sommet [%d] n'existe pas.\n", id);
+        printf("le sommet [%d] n'existe pas \n",id);
         return NULL;
     }
     return tmp;
@@ -65,10 +66,6 @@ void ajouterVoisin(sommet* s, int id) {
 
 // Ajouter une arête entre deux sommets en s'assurant qu'une arête bidirectionnelle est créée
 void ajouterArete(graphe *g, int id1, int id2){
-    if(!g){
-        printf("Le graphe est vide.\n");
-        return;
-    }
     sommet* s1 = rechercherSommet(g, id1);
     sommet* s2 = rechercherSommet(g, id2);
 
@@ -84,6 +81,13 @@ void ajouterArete(graphe *g, int id1, int id2){
         printf("L'un des deux sommets n'est pas present dans le graphe.\n");
     }
 }
+int nombresommets(graphe *g){
+    int i = 0;
+    for (sommet* s = g->s; s != NULL ; s = s->suivant){
+        i++;
+    }
+    return i;
+};
 
 // Créer un nouveau sommet dans le graphe avec insertion triée par son indice
 void creerSommet(graphe *g, int id) {
@@ -111,6 +115,32 @@ void creerSommet(graphe *g, int id) {
         nouveauSommet->suivant = actuel->suivant;
         actuel->suivant = nouveauSommet;
     }
+    int nbvoisins;
+    do {
+        printf("Entrez le nombre de voisins que vous voulez entrer : ");
+        scanf("%d",&nbvoisins);
+        if (nbvoisins <0){
+            printf("Erreur ! Veuillez saisir un entier positif \n\n");
+        }
+        if (nbvoisins > nombresommets(g)){
+            printf("Erreur ! le nombre de voisins ne doit pas dépasser %d \n\n",nombresommets(g));
+        }
+    }while (nbvoisins<0 || nbvoisins > nombresommets(g));
+    sommet* voisin;
+
+    for(int i = 0; i<nbvoisins; i++){
+        int indv;
+        do {
+            printf("Entrez l'indice du sommet voisin n°%d: ",i+1);
+            scanf("%d",&indv);
+            voisin = rechercherSommet(g,indv);
+            if (nbvoisins <=0){
+                printf("sommet non présent dans le graphe \n");
+            }
+        } while(voisin == NULL);
+        ajouterArete(g, nouveauSommet->indice, voisin->indice);
+    }
+    afficherGraphe(g);
 }
 
 // Construire un graphe avec N sommets, en demandant les indices à l'utilisateur
@@ -122,40 +152,59 @@ graphe* construireGraphe(int N) {
 
     int id;
     for (int i = 0; i < N; i++) {
-        printf("Indiquez l'indice du sommet: ");
-        scanf("%d", &id); // Remarque : la gestion des entrées non valides est ignorée ici pour la simplicité
+        do {
+            printf("Indiquez l'indice du sommet n° %d: ", i + 1);
+            scanf("%d", &id); // Remarque : la gestion des entrées non valides est ignorée ici pour la simplicité
+            if(rechercherSommet(g,id)!=NULL){
+                printf("le sommet [%d] est déjà présent ! veuillez choisir un autre indice \n ",id);
+            }
+        }while(rechercherSommet(g,id)!= NULL && nombresommets(g)!= 0);
         creerSommet(g, id);
     }
 
     return g;
 }
 
+void afficherSommet(sommet*s){
+    printf("Sommet [%d] : ", s->indice);
+    voisin *courantVoisin = s->voisins;
+    while (courantVoisin != NULL) {
+        printf("[%d] -> ", courantVoisin->indice);
+        courantVoisin = courantVoisin->suivant;
+    }
+    printf("NULL\n");
+}
+
 // Afficher les informations du graphe, telles que les sommets et leurs voisins
+
 void afficherGraphe(graphe *g) {
-    if (g == NULL || g->s == NULL) {
+    if (g == NULL) {
+        printf("Il faudra créer un graphe.\n");
+        return;
+    }
+    if (g->s == NULL) {
         printf("Le graphe est vide.\n");
         return;
     }
-
     sommet *courantSommet = g->s;
-    while (courantSommet != NULL) {
-        printf("Sommet [%d] : ", courantSommet->indice);
-        voisin *courantVoisin = courantSommet->voisins;
-        while (courantVoisin != NULL) {
-            printf("[%d] -> ", courantVoisin->indice);
-            courantVoisin = courantVoisin->suivant;
-        }
-        printf("NULL\n");
+    while (courantSommet->suivant != NULL) {
+        afficherSommet(courantSommet);
+        printf("| \n");
+        printf("v \n");
+
         courantSommet = courantSommet->suivant;
     }
+    afficherSommet(courantSommet);
 }
 
 // Calculer le degré maximal parmi tous les sommets du graphe
 int rechercherDegre(graphe *g) {
+    if (g == NULL) {
+        return -1;
+    }
     if (g->s == NULL) {
         return 0; // Graphe vide a un degré de 0
     }
-
     int degreMax = 0;
     for (sommet *cur = g->s; cur != NULL; cur = cur->suivant) {
         int degre = 0;
@@ -170,55 +219,68 @@ int rechercherDegre(graphe *g) {
 }
 
 // Supprimer un sommet du graphe, y compris toutes ses arêtes associées
+void supprimerVoisin(sommet *s, int id){
+    voisin *c = s->voisins;
+    voisin *p = s->voisins;
+    while (c != NULL && c->indice != id) {
+        p = c;
+        c = c->suivant;
+    }
+    if (c == NULL) {
+        printf("Sommet [%d] n'existe pas.\n", id);
+        return;
+    } else if (p == c) {
+        s->voisins = c->suivant;
+    } else {
+        p->suivant = c->suivant;
+        c->suivant = NULL;
+    }
+    free(c);
+}
+
 void supprimerSommet(graphe *g, int id) {
-    if (g == NULL || g->s == NULL) {
+    if (g == NULL) {
+        printf("Il faudra créer un graphe.\n");
+        return;
+    }
+    if (g->s == NULL) {
         printf("Le graphe est vide.\n");
         return;
     }
-
-    // Suppression du sommet de la liste principale des sommets
-    sommet **cur = &(g->s), *aSupprimer;
-    while (*cur && (*cur)->indice != id) {
-        cur = &((*cur)->suivant);
-    }
-
-    if (*cur) {
-        aSupprimer = *cur;
-        *cur = (*cur)->suivant; // Déconnecter le sommet à supprimer
-
-        // Libérer la liste des voisins du sommet à supprimer
-        voisin *vCur = aSupprimer->voisins, *vASupprimer;
-        while (vCur) {
-            vASupprimer = vCur;
-            vCur = vCur->suivant;
-            free(vASupprimer);
+    else {
+        sommet *c = g->s;
+        sommet *p = g->s;
+        while (c != NULL && c->indice != id) {
+            p = c;
+            c = c->suivant;
         }
-
-        // Libérer le sommet lui-même
-        free(aSupprimer);
-    } else {
-        printf("Sommet [%d] n'existe pas.\n", id);
-        return;
-    }
-
-    // Mise à jour des listes de voisins pour enlever le sommet supprimé
-    for (sommet *s = g->s; s != NULL; s = s->suivant) {
-        voisin **vp = &(s->voisins);
-        while (*vp) {
-            if ((*vp)->indice == id) {
-                voisin *vTemp = *vp;
-                *vp = (*vp)->suivant;
-                free(vTemp); // Supprimer la référence du voisin
-            } else {
-                vp = &((*vp)->suivant);
-            }
+        if (c == NULL) {
+            printf("Sommet [%d] n'existe pas.\n", id);
+            return;
+        } else if (p == c) {
+            g->s = c->suivant;
+        } else {
+            p->suivant = c->suivant;
+            c->suivant = NULL;
+        }
+        voisin *vcur = c->voisins;
+        voisin *vsupp;
+        while (vcur != NULL) {
+            vsupp = vcur;
+            vcur = vcur->suivant;
+            free(vsupp);
+        }
+        free(c);
+        for (sommet *s = g->s; s != NULL; s = s->suivant) {
+            supprimerVoisin(s, id);
         }
     }
 }
 
+
 // Vérifier si le graphe contient au moins une boucle
 int contientBoucle(graphe *g) {
-    if (g == NULL || g->s == NULL) {
+    if (g->s == NULL) {
         return 0; // Aucune boucle possible dans un graphe vide
     }
 
@@ -240,7 +302,7 @@ void fusionnerSommet(graphe *g, int idSommet1, int idSommet2) {
     }
 
     if (idSommet1 == idSommet2) {
-        printf("Les sommets sont identiques. Fusion inutile.\n");
+        printf("Les indices de sommets sont identiques. Fusion inutile.\n");
         return;
     }
 

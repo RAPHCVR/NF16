@@ -33,9 +33,13 @@ int rechercherVoisin(sommet* s, int id); // Vérifier si un sommet spécifique e
 
 void ajouterArete(graphe *g, int id1, int id2); // Ajouter une arête bidirectionnelle entre deux sommets
 
+int nombresommets(graphe *g);
+
 graphe* construireGraphe(int N); // Construire un graphe avec N sommets
 
 int rechercherDegre(graphe *g); // Trouver le degré maximal parmi tous les sommets du graphe
+
+void supprimerVoisin(sommet *s, int id);// Supprimze un voisin d'un sommet
 
 void supprimerSommet(graphe *g, int id); // Supprimer un sommet et toutes ses arêtes du graphe
 
