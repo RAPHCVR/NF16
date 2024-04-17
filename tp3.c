@@ -20,6 +20,10 @@ sommet* rechercherSommet(graphe *g, int id){
     while (tmp != NULL && tmp->indice != id) {
         tmp = tmp->suivant;
     }
+    if (tmp == NULL || tmp->indice != id) {
+        printf("Le sommet [%d] n'existe pas.\n", id);
+        return NULL;
+    }
     return tmp;
 }
 
@@ -29,7 +33,10 @@ int rechercherVoisin(sommet* s, int id){
     while(courant != NULL && courant->indice != id){
         courant = courant->suivant;
     }
-    return courant != NULL;
+    if (courant == NULL || courant->indice != id) {
+        return 0;
+    }
+    return 1;
 }
 
 // Ajouter un voisin à un sommet de façon à maintenir la liste des voisins triée
