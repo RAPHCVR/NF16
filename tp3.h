@@ -23,30 +23,24 @@ typedef struct graphe {
 
 // Déclaration des fonctions pour interagir avec le graphe
 
+//fonctions principales
 graphe* creerGraphe(); // Créer un nouveau graphe vide
-
 void creerSommet(graphe *g, int id); // Ajouter un nouveau sommet au graphe
-
 sommet* rechercherSommet(graphe* g, int id); // Trouver un sommet par son identifiant dans le graphe
-
-int rechercherVoisin(sommet* s, int id); // Vérifier si un sommet spécifique est un voisin
-
 void ajouterArete(graphe *g, int id1, int id2); // Ajouter une arête bidirectionnelle entre deux sommets
-
-int nombresommets(graphe *g);
-
 graphe* construireGraphe(int N); // Construire un graphe avec N sommets
-
+void afficherGraphe(graphe *g); // Afficher les sommets du graphe et leurs voisins
 int rechercherDegre(graphe *g); // Trouver le degré maximal parmi tous les sommets du graphe
-
-void supprimerVoisin(sommet *s, int id);// Supprimze un voisin d'un sommet
-
 void supprimerSommet(graphe *g, int id); // Supprimer un sommet et toutes ses arêtes du graphe
-
 int contientBoucle(graphe *g); // Vérifier si le graphe contient une boucle
-
 void fusionnerSommet(graphe *g, int idSommet1, int idSommet2); // Fusionner deux sommets dans le graphe
 
-void afficherGraphe(graphe *g); // Afficher les sommets du graphe et leurs voisins
+
+// fonctions intermédiaires :
+int rechercherVoisin(sommet* s, int id); // Vérifier si un sommet spécifique est un voisin
+void ajouterVoisin(sommet* s, int id); // int nombresommets(graphe *g)
+int nombresommets(graphe *g); // Retourner le nombre de sommet dans un graphe
+void afficherSommet(sommet*s); // Afficher les informations concernant le sommet et leurs voisins
+void supprimerVoisin(sommet *s, int id);// Supprimer un voisin d'un sommet
 
 #endif

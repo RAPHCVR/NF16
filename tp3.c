@@ -81,8 +81,10 @@ void ajouterArete(graphe *g, int id1, int id2){
         printf("L'un des deux sommets n'est pas present dans le graphe.\n");
     }
 }
+// Retourner le nombre de sommet dans un graphe
 int nombresommets(graphe *g){
     int i = 0;
+    // on parcourt la liste de sommets et on incrémente à chaque itération
     for (sommet* s = g->s; s != NULL ; s = s->suivant){
         i++;
     }
@@ -115,7 +117,9 @@ void creerSommet(graphe *g, int id) {
         nouveauSommet->suivant = actuel->suivant;
         actuel->suivant = nouveauSommet;
     }
+    // insertion des voisins
     int nbvoisins;
+    // on vérifie que le nombre rentré ne dépasse pas le nombre d'arêtes possibles
     do {
         printf("Entrez le nombre de voisins que vous voulez entrer : ");
         scanf("%d",&nbvoisins);
@@ -152,6 +156,7 @@ graphe* construireGraphe(int N) {
 
     int id;
     for (int i = 0; i < N; i++) {
+        // On vérifie si le sommet que l'on veut insérer est déjà présent dans le graphe
         do {
             printf("Indiquez l'indice du sommet n° %d: ", i + 1);
             scanf("%d", &id); // Remarque : la gestion des entrées non valides est ignorée ici pour la simplicité
