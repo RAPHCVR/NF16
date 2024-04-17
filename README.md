@@ -67,6 +67,27 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 ### Fonctions Supplémentaires et Raison
 
-- **`ajouterVoisin`** : Implémentée pour maintenir l’intégrité et l’organisation des voisins lors de modifications graphiques.
-    - **Complexité :** O(n), car elle nécessite potentiellement de parcourir toute la liste des voisins pour insertion ordonnée.
-- Cette méthodes supplémentaire s'avérait nécessaire pour une gestion efficiente de la manipulation de graphe tout en conservant la cohérence et l'ordre des éléments.
+**`rechercherSommet`**
+Cette fonction intermédiaire permet de rechercher un sommet dans le graphe en fonction de son indice. Elle parcourt la liste des sommets du graphe jusqu'à trouver le sommet avec l'indice donné. Elle a été pertinente pour la création des fonctions principales `ajouterArete` et `supprimerSommet`, car elle permet de rechercher les sommets à manipuler en fonction de leur indice.
+
+- **Complexité :**  O(n), car elle nécessite potentiellement de parcourir toute la liste des sommets pour trouver le sommet avec l'indice donné.
+
+**`rechercherVoisin`**
+Cette fonction intermédiaire permet de rechercher si un sommet est voisin d'un autre sommet en fonction de son indice. Elle parcourt la liste des voisins du sommet donné jusqu'à trouver le voisin avec l'indice donné. Elle a été pertinente pour la création de la fonction principale `ajouterArete`, car elle permet de vérifier si les deux sommets à connecter sont déjà voisins, afin d'éviter les doublons dans les liens.
+
+- **Complexité :**  O(n), car elle nécessite potentiellement de parcourir toute la liste des voisins du sommet donné pour trouver le voisin avec l'indice donné.
+
+**`ajouterVoisin`**
+Cette fonction intermédiaire permet d'ajouter un voisin à un sommet tout en maintenant l'intégrité et l'organisation des voisins lors de modifications graphiques. Elle insère le nouveau voisin dans la liste des voisins du sommet donné en ordre croissant d'indice. Elle a été pertinente pour la création des fonctions principales `ajouterArete` et `creerSommet`, car elle permet d'ajouter des voisins aux sommets.
+
+- **Complexité :**  O(n), car elle nécessite potentiellement de parcourir toute la liste des voisins pour insertion ordonnée.
+
+**`nombresommets`**
+Cette fonction intermédiaire permet de retourner le nombre de sommets dans un graphe. Elle parcourt la liste des sommets et compte le nombre de sommets. Elle a été pertinente pour la création des fonctions principales `creerSommet` et `construireGraphe`, car elle permet de vérifier que le nombre de sommets demandé ne dépasse pas le nombre d'arêtes possibles.
+
+- **Complexité :** O(n), car elle nécessite potentiellement de parcourir toute la liste des sommets pour compter le nombre de sommets.
+
+**`supprimerVoisin`**
+Cette fonction intermédiaire permet de supprimer un voisin d'un sommet. Elle parcourt la liste des voisins du sommet donné jusqu'à trouver le voisin à supprimer, puis met à jour les pointeurs pour maintenir la liste des voisins. Elle a été pertinente pour la création de la fonction principale `supprimerSommet`, car elle permet de supprimer tous les voisins d'un sommet donné.
+
+- **Complexité :**  O(n), car elle nécessite potentiellement de parcourir toute la liste des voisins pour trouver le voisin à supprimer.
