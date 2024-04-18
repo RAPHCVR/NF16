@@ -14,6 +14,7 @@ graphe* creerGraphe() {
     return g;
 }
 
+// Modif rechercher sommet
 // Rechercher un sommet dans le graphe par son indice
 sommet* rechercherSommet(graphe *g, int id){
     if(nombresommets(g) == 0) return NULL;

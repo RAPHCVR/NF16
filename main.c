@@ -163,6 +163,7 @@ int main() {
                 }
                 break;
             case 10:
+                // liberer la mémoire
                 printf("Quitter.\n");
                 break;
             default:
