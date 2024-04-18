@@ -297,6 +297,8 @@ int contientBoucle(graphe *g) {
     return 0; // Aucune boucle trouvée
 }
 
+//Modif la création de la liste des voisins fusionée
+
 // Fusionner deux sommets du graphe en conservant le sommet avec le plus petit indice
 void fusionnerSommet(graphe *g, int idSommet1, int idSommet2) {
     // Faire en sorte que idSommet1 est le plus petit pour simplifier la logique
