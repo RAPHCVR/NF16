@@ -34,7 +34,7 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 #### `creerSommet`
 
-* **Complexité :** O(n)
+* **Complexité :** O(mn + m²)
 * **Raison :** Insertion ordonnée dans une liste potentiellement longue de sommets.
 * **Implémentation :** Allocation mémoire pour un nouveau sommet, initialisation de ses attributs et insertion ordonnée dans la liste de sommets du graphe.
 
@@ -46,19 +46,19 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 #### `ajouterArete`
 
-* **Complexité :** O(n)
+* **Complexité :** O(n + m)
 * **Raison :** Comprend la recherche des sommets et l'insertion ordonnée des voisins.
 * **Implémentation :** Recherche des sommets donnés, vérification de leur existence et insertion ordonnée de l'arête dans la liste des voisins de chaque sommet.
 
 #### `construireGraphe`
 
-* **Complexité :** O(N^2)
+* **Complexité :** O(n²m \+ m²n)
 * **Raison :** Inclut la création de N sommets avec insertion ordonnée.
 * **Implémentation :** Création d'un graphe vide et insertion ordonnée de N sommets avec leurs arêtes respectives.
 
 #### `afficherGraphe`
 
-* **Complexité :** O(n + m)
+* **Complexité :** O(n \* m)
 * **Raison :** Nécessite le parcours de chaque sommet et chaque arête.
 * **Implémentation :** Parcours de chaque sommet et affichage de ses informations et de ses voisins.
 
@@ -76,7 +76,7 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 #### `contientBoucle`
 
-* **Complexité :** O(n)
+* **Complexité :** O(n \* m)
 * **Raison :** Parcours systématique pour vérification d'auto-références.
 * **Implémentation :** Parcours de chaque sommet et vérification s'il existe une arête vers lui-même.
 
@@ -93,7 +93,7 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 **`rechercherVoisin`**
 Cette fonction intermédiaire permet de rechercher si un sommet est voisin d'un autre sommet en fonction de son indice. Elle parcourt la liste des voisins du sommet donné jusqu'à trouver le voisin avec l'indice donné. Elle a été pertinente pour la création de la fonction principale `ajouterArete`, car elle permet de vérifier si les deux sommets à connecter sont déjà voisins, afin d'éviter les doublons dans les liens.
 
-- **Complexité :**  O(n), car elle nécessite potentiellement de parcourir toute la liste des voisins du sommet donné pour trouver le voisin avec l'indice donné.
+- **Complexité :**  O(m), car elle nécessite potentiellement de parcourir toute la liste des voisins du sommet donné pour trouver le voisin avec l'indice donné.
 
 **`ajouterVoisin`**
 Cette fonction intermédiaire permet d'ajouter un voisin à un sommet tout en maintenant l'intégrité et l'organisation des voisins lors de modifications graphiques. Elle insère le nouveau voisin dans la liste des voisins du sommet donné en ordre croissant d'indice. Elle a été pertinente pour la création des fonctions principales `ajouterArete` et `creerSommet`, car elle permet d'ajouter des voisins aux sommets.
@@ -110,7 +110,7 @@ La fonction supprimerVoisin permet de supprimer un voisin d'un sommet. Les param
 
 - **Complexité :**  O(m), car elle nécessite potentiellement de parcourir toute la liste des voisins pour trouver le voisin à supprimer.
 
-**`supprimerVoisin`**
+**`afficherSommet`**
 La fonction void afficherSommet(sommet* s) prend en paramètre un pointeur vers un sommet et affiche les informations concernant ce sommet et ses voisins.
 
 - **Complexité :** O(m), En effet, la fonction doit parcourir toute la liste des voisins pour afficher leurs indices.
