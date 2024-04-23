@@ -14,7 +14,6 @@ graphe* creerGraphe() {
     return g;
 }
 
-// Modif rechercher sommet
 // Rechercher un sommet dans le graphe par son indice
 sommet* rechercherSommet(graphe *g, int id){
     if(nombresommets(g) == 0) return NULL;
@@ -82,6 +81,7 @@ void ajouterArete(graphe *g, int id1, int id2){
         printf("L'un des deux sommets n'est pas present dans le graphe.\n");
     }
 }
+
 // Retourner le nombre de sommet dans un graphe
 int nombresommets(graphe *g){
     int i = 0;
@@ -298,8 +298,6 @@ int contientBoucle(graphe *g) {
     return 0; // Aucune boucle trouvée
 }
 
-//Modif la création de la liste des voisins fusionée
-
 // Fusionner deux sommets du graphe en conservant le sommet avec le plus petit indice
 void fusionnerSommet(graphe *g, int idSommet1, int idSommet2) {
     // Faire en sorte que idSommet1 est le plus petit pour simplifier la logique
@@ -325,12 +323,37 @@ void fusionnerSommet(graphe *g, int idSommet1, int idSommet2) {
     bool boucleSurAncienSommet = rechercherVoisin(s2, idSommet2);
 
     // Transférer les voisins de s2 à s1, en évitant les duplications
-    voisin *v = s2->voisins;
-    while (v) {
-        if (v->indice != idSommet1 && !rechercherVoisin(s1, v->indice)) {
-            ajouterVoisin(s1, v->indice);
+
+    voisin **ptr1 = &s1->voisins;
+    voisin **ptr2 = &s2->voisins;
+    voisin **prec2 = NULL;  // Pour corriger le chainage de ‘s2’
+
+    while (*ptr2) {
+        // Mettre à jour ptr1 pour qu'il reflète la position correcte d'insertion
+        while (*ptr1 && (*ptr1)->indice < (*ptr2)->indice) {
+            ptr1 = &(*ptr1)->suivant;
         }
-        v = v->suivant;
+
+        // Vérifier si l'indice n'est pas celui de s1 ou s2 et si ce n'est pas un doublon dans s1
+        if ((*ptr2)->indice != idSommet1 && (*ptr2)->indice != idSommet2 && (!*ptr1 || (*ptr1)->indice != (*ptr2)->indice)) {
+            voisin *toMove = *ptr2;                         // Conserver le voisin à transférer
+            *ptr2 = toMove->suivant;                        // ‘Sauter’ le voisin courant dans s2
+
+            if (prec2) {
+                (*prec2)->suivant = toMove->suivant;        // Corriger le chainage de s2 pour sauter toMove
+            } else {
+                s2->voisins = toMove->suivant;              // Mettre à jour la tête si toMove était le premier
+            }
+
+            toMove->suivant = *ptr1;                        // Corriger le chainage pour insérer dans s1
+            *ptr1 = toMove;                                 // Insertion effective
+
+            // ptr1 ne progresse pas pour vérifier le prochain élément inséré
+            // pour éviter les doublons directs consécutifs
+        } else {
+            prec2 = ptr2;                                   // Mettre à jour le précédent dans s2
+            ptr2 = &(*ptr2)->suivant;                       // Avancer dans la liste s2
+        }
     }
 
     // Si s2 avait une boucle, vérifier si s1 en a besoin

@@ -84,7 +84,7 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 * **Complexité :** O(n \* m)
 * **Raison :** Transfert et mise à jour exhaustive des voisins.
-* **Implémentation :** Fusion de deux sommets donnés en transférant les voisins de l'un à l'autre et en mettant à jour la liste de voisins de tous les sommets adjacents.
+* **Implémentation :** Fusion de deux sommets donnés en transférant les voisins de l'un à l'autre et en mettant à jour la liste de voisins de tous les sommets adjacents. Si il y a une boucle sur un des sommets mise manuellement on la conserve, sinon on ne met pas de boucle (même si il y a une arête entre les deux sommets fusionnés). Il y a au plus une boucle par sommet quand on en fusionne plusieurs.
 
 ### Fonctions Supplémentaires et Raison
 

@@ -1,6 +1,7 @@
 #include "tp3.h" // Assurez-vous que ce fichier contient toutes les définitions et prototypes de fonctions mentionnés précédemment.
 #include <stdio.h>
 #include <stdlib.h>
+#include <windows.h>
 
 /*
 int main() {
@@ -63,6 +64,7 @@ int main() {
 */
 //Libérer la mémoire en fin de programme
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
     graphe *g = NULL;
     sommet *cur = NULL;
     voisin *vcur = NULL;
@@ -166,6 +168,7 @@ int main() {
                 }
                 break;
             case 10:
+                if (g == NULL) break;
                 cur = g->s;
                 while (g != NULL && cur != NULL) {
                     g->s = g->s->suivant; // Déplacer le pointeur de sommet vers le prochain sommet
