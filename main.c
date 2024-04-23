@@ -61,7 +61,7 @@ int main() {
 }
 
 */
-
+//Libérer la mémoire en fin de programme
 int main() {
     graphe *g = NULL;
     sommet *cur = NULL;
