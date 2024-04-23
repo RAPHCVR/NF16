@@ -64,6 +64,9 @@ int main() {
 
 int main() {
     graphe *g = NULL;
+    sommet *cur = NULL;
+    voisin *vcur = NULL;
+    voisin *vsupp = NULL;
     int choix, id, id1, id2, N;
     do {
         printf("\n--- Menu de gestion de graphe ---\n");
@@ -163,7 +166,20 @@ int main() {
                 }
                 break;
             case 10:
-                // liberer la mémoire
+                cur = g->s;
+                while (g != NULL && cur != NULL) {
+                    g->s = g->s->suivant; // Déplacer le pointeur de sommet vers le prochain sommet
+                    vcur = cur->voisins; // Initialiser le pointeur de voisin pour le sommet actuel
+                    while (vcur != NULL) {
+                        voisin *vsupp = vcur; // Sauvegarder le pointeur actuel
+                        vcur = vcur->suivant; // Avancer vers le prochain voisin
+                        printf("libération du voisin %d du sommet %d \n", vsupp->indice , cur->indice);
+                        free(vsupp); // Libérer la mémoire du voisin actuel
+                    }
+                    printf("libération du sommet %d \n", cur->indice);
+                    free(cur); // Libérer la mémoire du sommet actuel
+                    cur = g->s; // Avancer vers le prochain sommet
+                }
                 printf("Quitter.\n");
                 break;
             default:

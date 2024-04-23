@@ -19,10 +19,10 @@ graphe* creerGraphe() {
 sommet* rechercherSommet(graphe *g, int id){
     if(nombresommets(g) == 0) return NULL;
     sommet *tmp = g->s;
-    while (tmp != NULL && tmp->indice != id) {
+    while (tmp != NULL && tmp->indice < id) {
         tmp = tmp->suivant;
     }
-    if (tmp == NULL || tmp->indice != id) {
+    if (tmp == NULL || tmp->indice > id) {
         printf("le sommet [%d] n'existe pas \n",id);
         return NULL;
     }
