@@ -88,8 +88,6 @@ On note n le nombre de sommets et m le nombre d'arêtes dans le graphe.
 
 ### Fonctions Supplémentaires et Raison
 
-
-
 **`rechercherVoisin`**
 Cette fonction intermédiaire permet de rechercher si un sommet est voisin d'un autre sommet en fonction de son indice. Elle parcourt la liste des voisins du sommet donné jusqu'à trouver le voisin avec l'indice donné. Elle a été pertinente pour la création de la fonction principale `ajouterArete`, car elle permet de vérifier si les deux sommets à connecter sont déjà voisins, afin d'éviter les doublons dans les liens.
 
@@ -114,3 +112,19 @@ La fonction supprimerVoisin permet de supprimer un voisin d'un sommet. Les param
 La fonction void afficherSommet(sommet* s) prend en paramètre un pointeur vers un sommet et affiche les informations concernant ce sommet et ses voisins.
 
 - **Complexité :** O(m), En effet, la fonction doit parcourir toute la liste des voisins pour afficher leurs indices.
+
+### Modifications suite aux remarques
+
+**`Quitter`**
+On a modifié l'algorithme pour libérer la mémoire du graphe, des sommets et de leurs voisins respectifs.
+
+**`rechercherVoisin`**
+Pour limiter le nombre d'itérations dans le parcours de la liste chaînée de voisins, la boucle while s'arrête lorsqu'on atteint la fin de la liste ou que l'indice que l'on veut rechercher est supérieur à l'élément pointé.
+
+**`rechercherSommet`**
+Pour limiter le nombre d'itérations dans le parcours de la liste chaînée de sommets, la boucle while s'arrête lorsqu'on atteint la fin de la liste ou que l'indice que l'on veut rechercher est supérieur à l'élément pointé.
+
+**`FusionnerSommet`**
+- Pas de parcours inutile des listes chaînées voisins avec une vérification de rechercherVoisin pour voir si le voisin d'un sommet b est présent dans les voisins du sommet a avec a < b.
+- Pas de nouvelle allocation mémoire de nouveaux éléments correspondant aux voisins qui sont présents dans un sommet d'indice b que l'on veut fusionner avec un sommet d'indice a avec a < b.
+- A la place, on parcourt les deux listes simultanéement et on transfert les cellules de s2 à s1 si necessaire.

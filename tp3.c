@@ -31,10 +31,10 @@ sommet* rechercherSommet(graphe *g, int id){
 // Rechercher si un sommet est voisin par son id
 int rechercherVoisin(sommet* s, int id){
     voisin* courant = s->voisins;
-    while(courant != NULL && courant->indice != id){
+    while(courant != NULL && courant->indice < id){
         courant = courant->suivant;
     }
-    if (courant == NULL || courant->indice != id) {
+    if (courant == NULL || courant->indice > id) {
         return 0;
     }
     return 1;

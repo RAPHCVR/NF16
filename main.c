@@ -183,6 +183,8 @@ int main() {
                     free(cur); // Libérer la mémoire du sommet actuel
                     cur = g->s; // Avancer vers le prochain sommet
                 }
+                printf("Libération du graphe \n");
+                free(g);
                 printf("Quitter.\n");
                 break;
             default:
