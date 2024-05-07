@@ -9,6 +9,13 @@ typedef T_Sommet* T_Arbre;
 
 T_Sommet *creerSommet(int element);
 T_Arbre insererElement(T_Arbre abr, int element);
-void checkfusiongauche(T_Arbre abr, int bound, T_Arbre filsGauche);
-void checkfusiondroit(T_Arbre abr, int bound, T_Arbre filsDroit);
-void reattachParents(T_Arbre parent, T_Arbre toDetach);
+T_Arbre fusionAvecSousArbre(T_Arbre fils, T_Arbre parent, char dir);
+T_Arbre mergeChildren(T_Arbre fils);
+T_Sommet *rechercherElement(T_Arbre abr, int element);
+void afficherSommets(T_Arbre abr);
+void afficherElements(T_Arbre abr);
+T_Arbre supprimerElement(T_Arbre abr, int element);
+void tailleMemoire(T_Arbre abr);
+int tailleArbreIntervalles(T_Arbre abr);
+int tailleArbreClassique(T_Arbre abr);
+void libererArbre(T_Arbre abr);

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Crée un nouveau sommet avec l'élément donné.
 T_Sommet *creerSommet(int element) {
     T_Sommet *nouveauSommet = (T_Sommet *)malloc(sizeof(T_Sommet));
     if (nouveauSommet != NULL) {
@@ -31,77 +32,166 @@ Pour clarifier :
 */
 
 T_Arbre insererElement(T_Arbre abr, int element) {
+    // Cas de base: Si l'ABR est vide, créez un nouveau sommet avec l'élément.
     if (abr == NULL)
         return creerSommet(element);
 
-    // Check if the element can be merged into this node
+    // Étend l'intervalle actuel si l'élément est adjacent à cet intervalle.
     if (element == abr->borninf - 1) {
-        abr->borninf = element;
-        checkfusiongauche(abr, abr->borninf, abr->filsGauche);
+        abr->borninf = element;  // Étendre l'intervalle vers la gauche.
+        // Possiblement fusionne avec le sous-arbre gauche pour maintenir les propriétés de l'arbre.
+        abr->filsGauche = fusionAvecSousArbre(abr->filsGauche, abr, 'L');
     } else if (element == abr->bornsup + 1) {
-        abr->bornsup = element;
-        checkfusiondroit(abr, abr->bornsup, abr->filsDroit);
-    } else if (element < abr->borninf - 1) {
+        abr->bornsup = element;  // Étend l'intervalle vers la droite.
+        // Possiblement fusionne avec le sous-arbre droit pour maintenir les propriétés de l'arbre.
+        abr->filsDroit = fusionAvecSousArbre(abr->filsDroit, abr, 'R');
+    }
+        // Si l'élément est en dehors de l'intervalle à gauche, récursivement insérer dans le sous-arbre gauche.
+    else if (element < abr->borninf - 1) {
         abr->filsGauche = insererElement(abr->filsGauche, element);
-    } else if (element > abr->bornsup + 1) {
+    }
+        // Si l'élément est en dehors de l'intervalle à droite, récursivement insérer dans le sous-arbre droit.
+    else if (element > abr->bornsup + 1) {
         abr->filsDroit = insererElement(abr->filsDroit, element);
     }
     return abr;
 }
 
-void checkfusiongauche(T_Arbre abr, int bound, T_Arbre filsGauche) {
-    if (!filsGauche) return;
+T_Arbre fusionAvecSousArbre(T_Arbre fils, T_Arbre parent, char dir) {
+    // Si le sous-arbre est nul, aucune fusion n'est nécessaire.
+    if (!fils) return NULL;
 
-    // Parcourir récursivement tout le sous-arbre gauche
-    checkfusiongauche(abr, bound, filsGauche->filsGauche);
-    checkfusiongauche(abr, bound, filsGauche->filsDroit);
+    // Vérifie récursivement la possibilité de fusionner les sous-sous-arbres.
+    fils->filsGauche = fusionAvecSousArbre(fils->filsGauche, parent, dir);
+    fils->filsDroit = fusionAvecSousArbre(fils->filsDroit, parent, dir);
 
-    // Vérification pour la fusion
-    if (filsGauche->bornsup + 1 == bound) {
-        abr->borninf = filsGauche->borninf;
+    // Vérifie si les conditions pour une fusion sont remplies, selon la direction spécifiée.
+    if ((dir == 'L' && fils->bornsup + 1 == parent->borninf) ||
+        (dir == 'R' && fils->borninf - 1 == parent->bornsup)) {
+        // Ajuster l'intervalle du parent pour inclure celui du fils.
+        if (dir == 'L') parent->borninf = fils->borninf;
+        if (dir == 'R') parent->bornsup = fils->bornsup;
 
-        // Gérer les liens de l'arbre
-        if (abr->filsGauche == filsGauche) {
-            abr->filsGauche = (filsGauche->filsGauche) ? filsGauche->filsGauche : filsGauche->filsDroit;
-        } else {
-            // Trouvez le parent du current et ajustez les liens
-            reattachParents(abr->filsGauche, filsGauche);
-        }
+        // Fusionner les enfants du noeud 'fils' et libérer 'fils'.
+        T_Arbre temp = mergeChildren(fils);
+        free(fils);
+        return temp;
+    }
+    return fils;
+}
 
-        free(filsGauche);
+T_Arbre mergeChildren(T_Arbre node) {
+    // Retourne le sous-arbre non nul, s'il existe. Retourne NULL si les deux enfants sont nuls.
+    return node->filsGauche ? node->filsGauche : node->filsDroit;
+}
+
+// Recherche un élément dans l'ABR.
+T_Sommet *rechercherElement(T_Arbre abr, int element) {
+    // Vérifie si le sous-arbre courant est nul, ce qui signifie que l'élément n'a pas été trouvé.
+    if (abr == NULL) return NULL;
+
+    // Vérifie si l'élément se trouve entre les bornes de l'intervalle du sommet courant.
+    // Si oui, retourne le sommet courant car l'élément est contenu dans cet intervalle.
+    if (element >= abr->borninf && element <= abr->bornsup) return abr;
+
+    // Si l'élément est inférieur à la borne inférieure de l'intervalle du sommet courant,
+    // chercher récursivement dans le sous-arbre gauche.
+    if (element < abr->borninf) return rechercherElement(abr->filsGauche, element);
+
+    // Si l'élément est supérieur à la borne supérieure de l'intervalle du sommet courant,
+    // chercher récursivement dans le sous-arbre droit.
+    return rechercherElement(abr->filsDroit, element);
+}
+
+//Affiche tous les sommts de l'arbre triés par ordre croissant
+void afficherSommets(T_Arbre abr) {
+    if (abr != NULL) {
+        afficherSommets(abr->filsGauche);
+        printf("[%d; %d] ", abr->borninf, abr->bornsup);
+        afficherSommets(abr->filsDroit);
     }
 }
 
-void reattachParents(T_Arbre parent, T_Arbre toDetach) {
-    if (parent->filsGauche == toDetach) {
-        parent->filsGauche = toDetach->filsGauche ? toDetach->filsGauche : toDetach->filsDroit;
-    } else if (parent->filsDroit == toDetach) {
-        parent->filsDroit = toDetach->filsGauche ? toDetach->filsGauche : toDetach->filsDroit;
+//Affiche tous les éléments de l'arbre triés par ordre croissant
+void afficherElements(T_Arbre abr) {
+    if (abr != NULL) {
+        afficherElements(abr->filsGauche);
+        for (int i = abr->borninf; i <= abr->bornsup; i++) {
+            printf("%d ", i);
+        }
+        afficherElements(abr->filsDroit);
+    }
+}
+
+// Supprime un élément de l'ABR.
+T_Arbre supprimerElement(T_Arbre abr, int element) {
+    if (abr == NULL) return NULL;
+
+    if (element < abr->borninf) {
+        abr->filsGauche = supprimerElement(abr->filsGauche, element);
+    } else if (element > abr->bornsup) {
+        abr->filsDroit = supprimerElement(abr->filsDroit, element);
     } else {
-        if (parent->filsGauche) reattachParents(parent->filsGauche, toDetach);
-        if (parent->filsDroit) reattachParents(parent->filsDroit, toDetach);
+        // L'élément est à l'intérieur de l'intervalle de ce nœud.
+        if (element == abr->borninf && element == abr->bornsup) {
+            // L'interval est exactement l'élément, on supprime ce nœud.
+            T_Arbre temp = mergeChildren(abr);
+            free(abr);
+            return temp;
+        } else if (element == abr->borninf) {
+            // L'élément est à la borne inférieure de l'intervalle.
+            abr->borninf++;
+        } else if (element == abr->bornsup) {
+            // L'élément est à la borne supérieure de l'intervalle.
+            abr->bornsup--;
+        } else {
+            // L'élément est au milieu de l'intervalle, on doit diviser l'intervalle.
+            T_Sommet *nouveauSommet = creerSommet(element + 1);
+            nouveauSommet->bornsup = abr->bornsup;
+            abr->bornsup = element - 1;
+
+            // Insertion du nouveau sommet dans l'arbre.
+            nouveauSommet->filsDroit = abr->filsDroit;
+            abr->filsDroit = nouveauSommet;
+        }
     }
+
+    return abr;
 }
 
-void checkfusiondroit(T_Arbre abr, int bound, T_Arbre filsDroit) {
-    if (!filsDroit) return;
+// Affiche la taille de l'ABR par intervalles et la taille d'un ABR classique.
+void tailleMemoire(T_Arbre abr) {
+    int tailleABRIntervalles = tailleArbreIntervalles(abr);
+    int tailleABRClassique = tailleArbreClassique(abr);
+    int octetsGagnes = tailleABRClassique - tailleABRIntervalles;
 
-    // Parcourir récursivement tout le sous-arbre droit
-    checkfusiondroit(abr, bound, filsDroit->filsGauche);
-    checkfusiondroit(abr, bound, filsDroit->filsDroit);
+    printf("Taille (octets) de l'ABR par intervalles: %d\n", tailleABRIntervalles);
+    printf("Taille (octets) d'un ABR classique: %d\n", tailleABRClassique);
+    printf("Nombre d'octets gagnés: %d\n", octetsGagnes);
+}
 
-    // Vérification pour la fusion
-    if (filsDroit->borninf - 1 == bound) {
-        abr->bornsup = filsDroit->bornsup;
+// Calcul de la taille occupée par l'ABR avec intervalles.
+int tailleArbreIntervalles(T_Arbre abr) {
+    if (abr == NULL) {
+        return 0;
+    }
+    return sizeof(*abr) + tailleArbreIntervalles(abr->filsGauche) + tailleArbreIntervalles(abr->filsDroit);
+}
 
-        // Gérer les liens de l'arbre
-        if (abr->filsDroit == filsDroit) {
-            abr->filsDroit = (filsDroit->filsDroit) ? filsDroit->filsDroit : filsDroit->filsGauche;
-        } else {
-            // Trouvez le parent du current et ajustez les liens
-            reattachParents(abr->filsDroit, filsDroit);
-        }
+// Calcul de la taille qu'occuperait cet ABR s'il était représenté comme un ABR classique.
+int tailleArbreClassique(T_Arbre abr) {
+    if (abr == NULL) {
+        return 0;
+    }
+    int tailleThisNode = (abr->bornsup - abr->borninf + 1) * sizeof(T_Sommet);
+    return tailleThisNode + tailleArbreClassique(abr->filsGauche) + tailleArbreClassique(abr->filsDroit);
+}
 
-        free(filsDroit);
+// Libère la mémoire allouée pour l'ABR.
+void libererArbre(T_Arbre abr) {
+    if (abr != NULL) {
+        libererArbre(abr->filsGauche);
+        libererArbre(abr->filsDroit);
+        free(abr);
     }
 }
