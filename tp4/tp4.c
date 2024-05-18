@@ -183,7 +183,7 @@ int tailleArbreClassique(T_Arbre abr) {
     if (abr == NULL) {
         return 0;
     }
-    int tailleThisNode = (abr->bornsup - abr->borninf + 1) * sizeof(T_Sommet);
+    int tailleThisNode = (abr->bornsup - abr->borninf + 1) * sizeof(T_SommetArbreSimple);
     return tailleThisNode + tailleArbreClassique(abr->filsGauche) + tailleArbreClassique(abr->filsDroit);
 }
 

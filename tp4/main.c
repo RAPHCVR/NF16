@@ -3,18 +3,21 @@
 #include "tp4.h"
 #include <windows.h>
 
-/*
+
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     T_Arbre abr = NULL;
+    abr = insererElement(abr, 8);
     abr = insererElement(abr, 10);
+    abr = insererElement(abr, 3);
+    abr = insererElement(abr, 9);
+    abr = insererElement(abr, 4);
+    abr = insererElement(abr, 7);
+    abr = insererElement(abr, 1);
+    abr = insererElement(abr, 2);
+    abr = insererElement(abr, 6);
     abr = insererElement(abr, 5);
-    abr = insererElement(abr, 12);
-    abr = insererElement(abr, 14);
-    abr = insererElement(abr, 20);
-    abr = insererElement(abr, 11);
-    abr = insererElement(abr, 16);
-    abr = insererElement(abr, 18);
+    /*abr = insererElement(abr, 11);*/
     afficherSommets(abr); // (5, 5) (10, 12) (14, 14) (16,16) (18, 18) (20, 20)
     printf("\n");
     //générer des tests avec cas limites pour vérifier la fusion des intervalles
@@ -27,8 +30,8 @@ int main() {
     tailleMemoire(abr);
     return 0;
 }
-*/
 
+/*
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     T_Arbre arbre = NULL;
@@ -94,3 +97,4 @@ int main() {
 
     return 0;
 }
+ */

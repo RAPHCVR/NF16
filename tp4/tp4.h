@@ -7,6 +7,12 @@ typedef struct Sommet {
 
 typedef T_Sommet* T_Arbre;
 
+typedef struct SommetArbreSimple {
+    int valeur;
+    struct SommetArbreSimple *filsGauche;
+    struct SommetArbreSimple *filsDroit;
+} T_SommetArbreSimple;
+
 T_Sommet *creerSommet(int element);
 T_Arbre insererElement(T_Arbre abr, int element);
 T_Arbre fusionAvecSousArbre(T_Arbre fils, T_Arbre parent, char dir);
