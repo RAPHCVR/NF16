@@ -12,29 +12,43 @@ Le but de ce TP est de représenter un ensemble d’entiers distincts en utilisa
 
 ### Structures implémentées
 
-- **T_Sommet** : Représente un nœud de l'ABR avec des bornes inférieure et supérieure ainsi que des pointeurs vers les fils gauche et droit.
-- **T_Arbre** : Représente un arbre binaire de recherche, qui est simplement un pointeur vers un T_Sommet.
+#### `T_Sommet`
+- **Champs :**
+    - `borninf` : Borne inférieure (type `int`).
+    - `bornsup` : Borne supérieure (type `int`).
+    - `filsGauche` : Pointeur vers le fils gauche (type `struct Sommet*`).
+    - `filsDroit` : Pointeur vers le fils droit (type `struct Sommet*`).
+- **Raison :** Permet de représenter un nœud dans une structure d'arbre, avec des bornes pour des intervalles et des pointeurs vers ses enfants.
+
+#### `T_Arbre`
+- **Alias de :** `T_Sommet*`
+- **Raison :** Facilite la manipulation d'un arbre en pointant directement vers son nœud racine.
+
+#### `T_SommetArbreSimple`
+- **Champs :**
+    - `valeur` : Valeur du nœud (type `int`).
+    - `filsGauche` : Pointeur vers le fils gauche (type `struct SommetArbreSimple*`).
+    - `filsDroit` : Pointeur vers le fils droit (type `struct SommetArbreSimple*`).
+- **Raison :** Utilisé pour représenter un arbre simple où chaque nœud contient une valeur et des pointeurs vers ses enfants gauche et droit.
 
 ## B. Fonctions de base
 
 ### 1. Création d'un sommet
-La fonction crée un nouveau sommet avec un élément donné.
+La fonction crée un nouveau sommet avec un élément donné et affecte la même valeur aux bornes inf et sup du sommet.
 - `T_Sommet *creerSommet(int element)`
 
 ### 2. Insertion d'un élément
 La fonction insère un élément dans l'ABR en ajustant les intervalles ou en créant de nouveaux nœuds si nécessaire.
 - `T_Arbre insererElement(T_Arbre abr, int element)`
-
 ### 3. Recherche d'un élément
-La fonction recherche un élément dans l'ABR et renvoie un pointeur vers le sommet contenant l’intervalle correspondant.
+La fonction recherche un élément dans l'ABR et renvoie un pointeur vers le sommet contenant l’intervalle correspondant ou NULL si l'élément n'est pas présent dans l'arbre.
 - `T_Sommet *rechercherElement(T_Arbre abr, int element)`
-
 ### 4. Affichage des sommets
-La fonction affiche tous les sommets de l'ABR triés par ordre croissant.
+La fonction affiche tous les sommets de l'ABR triés par ordre croissant en faisant un parcours infixe.
 - `void afficherSommets(T_Arbre abr)`
 
 ### 5. Affichage des éléments
-La fonction affiche tous les éléments de l'ABR triés par ordre croissant.
+La fonction affiche tous les éléments de l'ABR triés par ordre croissant en faisant un parcours infixe.
 - `void afficherElements(T_Arbre abr)`
 
 ### 6. Suppression d'un élément
@@ -77,6 +91,20 @@ Ce TP a permis de représenter efficacement un ensemble d'entiers distincts en u
 log N correspond ici à la hauteur d'un arbre équilibré.
 
 **Structures et fonctions supplémentaires** : 
-- `fusionAvecSousArbre` et `mergeChildren` pour gérer la fusion des intervalles, garantissant ainsi que les propriétés de l'ABR sont maintenues.
+### Structures et Fonctions Supplémentaires
 
-**Raisons des choix** : Ces fonctions assurent une insertion efficace et maintiennent une structure d'arbre correcte après chaque opération.
+- **`fusionAvecSousArbre` :**
+    - **Objectif :** Gérer la fusion des intervalles lorsque les bornes des sous-arbres sont contiguës, garantissant ainsi que les propriétés de l'ABR sont maintenues.
+    - **Fonctionnement :** Cette fonction vérifie récursivement si un sous-arbre peut être fusionné avec son parent. Si les conditions de fusion sont remplies (les bornes sont adjacentes), l'intervalle du parent est étendu pour inclure celui du sous-arbre. Ensuite, les enfants du sous-arbre sont réassignés avant de libérer le nœud fusionné.
+
+- **`mergeChildren` :**
+    - **Objectif :** Réassigner les enfants d'un nœud fusionné.
+    - **Fonctionnement :** Retourne le sous-arbre non nul d'un nœud, s'il existe, ou `NULL` si les deux enfants sont nuls. Cela permet de maintenir la continuité de l'arbre après la fusion.
+
+- **`tailleArbreIntervalles` :**
+    - **Objectif :** Calculer la taille en mémoire occupée par l'ABR où chaque nœud représente un intervalle.
+    - **Fonctionnement :** Calcule récursivement la taille totale de l'arbre en ajoutant la taille de chaque nœud et celle de ses sous-arbres.
+
+- **`tailleArbreClassique` :**
+    - **Objectif :** Calculer la taille qu'occuperait l'ABR s'il était représenté comme un arbre classique sans intervalles.
+    - **Fonctionnement :** Calcule récursivement la taille totale de l'arbre en considérant chaque unité d'intervalle comme un nœud distinct.
