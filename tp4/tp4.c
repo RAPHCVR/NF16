@@ -103,7 +103,7 @@ T_Sommet *rechercherElement(T_Arbre abr, int element) {
     return rechercherElement(abr->filsDroit, element);
 }
 
-//Affiche tous les sommts de l'arbre triés par ordre croissant
+//Affiche tous les sommets de l'arbre triés par ordre croissant en faisant un parcours infixe de l'arbre
 void afficherSommets(T_Arbre abr) {
     if (abr != NULL) {
         afficherSommets(abr->filsGauche);
