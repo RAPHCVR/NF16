@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "tp4.h"
 #include <windows.h>
-
+/*
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     T_Arbre abr = NULL;
@@ -46,11 +46,38 @@ int main() {
     tailleMemoire(abr);
     return 0;
 }
+*/
 
-/*
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     T_Arbre arbre = NULL;
+
+    arbre = insererElement(arbre, 40);
+    arbre = insererElement(arbre, 20);
+    arbre = insererElement(arbre, 60);
+    arbre = insererElement(arbre, 10);
+    arbre = insererElement(arbre, 50);
+    arbre = insererElement(arbre, 30);
+    arbre = insererElement(arbre, 70);
+    arbre = insererElement(arbre, 15);
+    arbre = insererElement(arbre, 55);
+    arbre = insererElement(arbre, 25);
+    arbre = insererElement(arbre, 5);
+    arbre = insererElement(arbre, 58);
+    arbre = insererElement(arbre, 52);
+    arbre = insererElement(arbre, 30);
+    arbre = insererElement(arbre, 21);
+    arbre = insererElement(arbre, 29);
+    arbre = insererElement(arbre, 24);
+    arbre = insererElement(arbre, 16);
+    arbre = insererElement(arbre, 19);
+    arbre = insererElement(arbre, 69);
+    arbre = insererElement(arbre, 68);
+    arbre = insererElement(arbre, 13);
+    arbre = insererElement(arbre, 12);
+    arbre = insererElement(arbre, 59);
+    arbre = insererElement(arbre, 18);
+    arbre = insererElement(arbre, 17);
     int choix;
     int n, element;
 
@@ -96,7 +123,15 @@ int main() {
             case 5:
                 printf("Élément à supprimer : ");
                 scanf("%d", &element);
-                arbre = supprimerElement(arbre, element);
+                bool *test = malloc(sizeof(bool));
+                *test = false;
+                arbre = supprimerElement(arbre, element, test);
+                if (*test == false){
+                    printf("Élément non supprimé\n");
+                }
+                else{
+                    printf("Élément supprimé\n");
+                }
                 break;
             case 6:
                 tailleMemoire(arbre);
@@ -113,4 +148,3 @@ int main() {
 
     return 0;
 }
- */

@@ -124,39 +124,93 @@ void afficherElements(T_Arbre abr) {
     }
 }
 
-// Supprime un élément de l'ABR.
-T_Arbre supprimerElement(T_Arbre abr, int element) {
-    if (abr == NULL) return NULL;
+// Fonction pour remplacer un nœud supprimé.
+// Paramètre: node - le nœud à remplacer.
+// Retourne: le nœud qui remplace le nœud supprimé.
+T_Arbre remplacerNoeud(T_Arbre node) {
+    // Si le nœud n'a pas de fils gauche, retourne le fils droit.
+    if (node->filsGauche == NULL) {
+        return node->filsDroit;
+    }
+        // Si le nœud n'a pas de fils droit, retourne le fils gauche.
+    else if (node->filsDroit == NULL) {
+        return node->filsGauche;
+    }
 
+    // Si le nœud a deux fils, trouve le minimum du sous-arbre droit.
+    T_Arbre temp = node->filsDroit;
+    T_Arbre parentTemp = node;
+
+    // Cherche le nœud avec la plus petite valeur dans le sous-arbre droit.
+    while (temp->filsGauche != NULL) {
+        parentTemp = temp;
+        temp = temp->filsGauche;
+    }
+
+    // Ajuste les pointeurs si le nœud trouvé n'est pas le fils droit direct du nœud à supprimer.
+    if (parentTemp != node) {
+        parentTemp->filsGauche = temp->filsDroit;
+        temp->filsDroit = node->filsDroit;
+    }
+
+    // Ajuste le fils gauche du nœud trouvé pour qu'il pointe vers le fils gauche du nœud supprimé.
+    temp->filsGauche = node->filsGauche;
+
+    // Retourne le nœud trouvé pour remplacer le nœud supprimé.
+    return temp;
+}
+
+// Fonction pour supprimer un élément de l'ABR.
+// Paramètres:
+//   - abr: l'arbre binaire de recherche.
+//   - element: l'élément à supprimer.
+//   - supprime: pointeur vers un booléen indiquant si la suppression a eu lieu.
+// Retourne: l'arbre binaire de recherche après suppression de l'élément.
+T_Arbre supprimerElement(T_Arbre abr, int element, bool *supprime) {
+    // Si l'arbre est vide, retourne NULL.
+    if (abr == NULL) {
+        return NULL;
+    }
+
+    // Si l'élément à supprimer est plus petit que la borne inférieure, continue la recherche à gauche.
     if (element < abr->borninf) {
-        abr->filsGauche = supprimerElement(abr->filsGauche, element);
-    } else if (element > abr->bornsup) {
-        abr->filsDroit = supprimerElement(abr->filsDroit, element);
-    } else {
-        // L'élément est à l'intérieur de l'intervalle de ce nœud.
+        abr->filsGauche = supprimerElement(abr->filsGauche, element, supprime);
+    }
+        // Si l'élément à supprimer est plus grand que la borne supérieure, continue la recherche à droite.
+    else if (element > abr->bornsup) {
+        abr->filsDroit = supprimerElement(abr->filsDroit, element, supprime);
+    }
+        // Si l'élément est dans l'intervalle du nœud courant.
+    else {
+        // Si l'élément est exactement la borne inférieure et supérieure, supprime le nœud.
         if (element == abr->borninf && element == abr->bornsup) {
-            // L'interval est exactement l'élément, on supprime ce nœud.
-            T_Arbre temp = mergeChildren(abr);
+            T_Arbre temp = remplacerNoeud(abr);
             free(abr);
+            *supprime = true;
             return temp;
-        } else if (element == abr->borninf) {
-            // L'élément est à la borne inférieure de l'intervalle.
+        }
+            // Si l'élément est la borne inférieure, incrémente la borne inférieure.
+        else if (element == abr->borninf) {
             abr->borninf++;
-        } else if (element == abr->bornsup) {
-            // L'élément est à la borne supérieure de l'intervalle.
+            *supprime = true;
+        }
+            // Si l'élément est la borne supérieure, décrémente la borne supérieure.
+        else if (element == abr->bornsup) {
             abr->bornsup--;
-        } else {
-            // L'élément est au milieu de l'intervalle, on doit diviser l'intervalle.
+            *supprime = true;
+        }
+            // Si l'élément est au milieu de l'intervalle, divise l'intervalle.
+        else {
             T_Sommet *nouveauSommet = creerSommet(element + 1);
             nouveauSommet->bornsup = abr->bornsup;
             abr->bornsup = element - 1;
-
-            // Insertion du nouveau sommet dans l'arbre.
             nouveauSommet->filsDroit = abr->filsDroit;
             abr->filsDroit = nouveauSommet;
+            *supprime = true;
         }
     }
 
+    // Retourne l'arbre après la suppression de l'élément.
     return abr;
 }
 
