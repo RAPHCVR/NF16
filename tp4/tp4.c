@@ -80,6 +80,7 @@ T_Arbre fusionAvecSousArbre(T_Arbre fils, T_Arbre parent, char dir) {
     return fils;
 }
 
+//refaire la logique ici
 T_Arbre mergeChildren(T_Arbre node) {
     // Retourne le sous-arbre non nul, s'il existe. Retourne NULL si les deux enfants sont nuls.
     return node->filsGauche ? node->filsGauche : node->filsDroit;

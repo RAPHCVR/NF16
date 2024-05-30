@@ -3,29 +3,45 @@
 #include "tp4.h"
 #include <windows.h>
 
-
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     T_Arbre abr = NULL;
-    abr = insererElement(abr, 8);
+    abr = insererElement(abr, 40);
+    abr = insererElement(abr, 20);
+    abr = insererElement(abr, 60);
     abr = insererElement(abr, 10);
-    abr = insererElement(abr, 3);
-    abr = insererElement(abr, 9);
-    abr = insererElement(abr, 4);
-    abr = insererElement(abr, 7);
-    abr = insererElement(abr, 1);
-    abr = insererElement(abr, 2);
-    abr = insererElement(abr, 6);
+    abr = insererElement(abr, 50);
+    abr = insererElement(abr, 30);
+    abr = insererElement(abr, 70);
+    abr = insererElement(abr, 15);
+    abr = insererElement(abr, 55);
+    abr = insererElement(abr, 25);
     abr = insererElement(abr, 5);
-    /*abr = insererElement(abr, 11);*/
-    afficherSommets(abr); // (5, 5) (10, 12) (14, 14) (16,16) (18, 18) (20, 20)
+    abr = insererElement(abr, 58);
+    abr = insererElement(abr, 52);
+    abr = insererElement(abr, 30);
+    abr = insererElement(abr, 21);
+    abr = insererElement(abr, 29);
+    abr = insererElement(abr, 24);
+    abr = insererElement(abr, 16);
+    abr = insererElement(abr, 19);
+    abr = insererElement(abr, 69);
+    abr = insererElement(abr, 68);
+    abr = insererElement(abr, 13);
+    abr = insererElement(abr, 12);
+    abr = insererElement(abr, 59);
+    abr = insererElement(abr, 18);
+    abr = insererElement(abr, 17);
+
+    afficherSommets(abr);
     printf("\n");
-    //générer des tests avec cas limites pour vérifier la fusion des intervalles
-    T_Sommet *sommet = rechercherElement(abr, 10);
     afficherElements(abr);
     printf("\n");
-    supprimerElement(abr, 10);
-    afficherSommets(abr); // (5, 5) (11, 12) (14, 14) (16,16) (18, 18) (20, 20)
+    T_Arbre noeud = rechercherElement(abr,70);
+    supprimerElement(abr, 58);
+    supprimerElement(abr, 60);
+    supprimerElement(abr, 59);
+    afficherSommets(abr);
     printf("\n");
     tailleMemoire(abr);
     return 0;
